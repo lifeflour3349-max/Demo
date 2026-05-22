@@ -1,0 +1,383 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدماتنا الرقمية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            padding: 20px;
+            color: #fff;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px 30px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(90deg, #f7971e, #ffd200);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            text-shadow: none;
+        }
+
+        header p {
+            color: #aaa;
+            font-size: 1rem;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px 15px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #f7971e, #ffd200);
+            border-radius: 20px 20px 0 0;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(247, 151, 30, 0.5);
+            box-shadow: 0 15px 40px rgba(247, 151, 30, 0.2);
+        }
+
+        .card.active {
+            background: rgba(247, 151, 30, 0.1);
+            border-color: rgba(247, 151, 30, 0.7);
+            box-shadow: 0 15px 40px rgba(247, 151, 30, 0.3);
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.1);
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .card-subtitle {
+            font-size: 0.75rem;
+            color: #aaa;
+        }
+
+        .toggle-btn {
+            margin-top: 12px;
+            font-size: 0.7rem;
+            color: #f7971e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .toggle-btn i {
+            transition: transform 0.3s;
+        }
+
+        .card.active .toggle-btn i {
+            transform: rotate(180deg);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.75);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            background: linear-gradient(145deg, #1e1b4b, #312e81);
+            border: 1px solid rgba(247, 151, 30, 0.4);
+            border-radius: 25px;
+            padding: 35px 30px;
+            max-width: 420px;
+            width: 90%;
+            position: relative;
+            animation: popIn 0.3s ease;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: #fff;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .modal-close:hover {
+            background: rgba(247, 151, 30, 0.4);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .modal-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+        }
+
+        .modal-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ffd200;
+        }
+
+        .modal-subtitle {
+            font-size: 0.8rem;
+            color: #aaa;
+            margin-top: 3px;
+        }
+
+        .price-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 12px 15px;
+            border: 1px solid rgba(255,255,255,0.07);
+            transition: background 0.2s;
+        }
+
+        .price-item:hover {
+            background: rgba(247, 151, 30, 0.1);
+        }
+
+        .price-name {
+            font-size: 0.88rem;
+            color: #ddd;
+            flex: 1;
+        }
+
+        .price-badge {
+            background: linear-gradient(90deg, #f7971e, #ffd200);
+            color: #000;
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+            white-space: nowrap;
+            margin-right: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #555;
+            font-size: 0.85rem;
+        }
+
+        /* Icon Colors */
+        .adobe { background: linear-gradient(135deg, #ff0000, #cc0000); }
+        .linkedin { background: linear-gradient(135deg, #0077b5, #005582); }
+        .capcut { background: linear-gradient(135deg, #000000, #333333); }
+        .vpn { background: linear-gradient(135deg, #00b09b, #96c93d); }
+        .coursera { background: linear-gradient(135deg, #0056d3, #0073e6); }
+        .gemini { background: linear-gradient(135deg, #4285F4, #0F9D58); }
+        .grok { background: linear-gradient(135deg, #1a1a1a, #444); }
+        .windows { background: linear-gradient(135deg, #0078d4, #005a9e); }
+        .chatgpt { background: linear-gradient(135deg, #10a37f, #0d8a6a); }
+        .grammarly { background: linear-gradient(135deg, #15c39a, #0fa37f); }
+        .canva { background: linear-gradient(135deg, #00c4cc, #7d2ae8); }
+        .mcafee { background: linear-gradient(135deg, #c8102e, #a00d25); }
+        .udemy { background: linear-gradient(135deg, #a435f0, #8710d8); }
+        .envato { background: linear-gradient(135deg, #81b441, #5a8a1a); }
+        .freepik { background: linear-gradient(135deg, #1273eb, #0a52b8); }
+
+        @media (max-width: 500px) {
+            header h1 { font-size: 1.8rem; }
+            .grid-container { grid-template-columns: repeat(2, 1fr); gap: 15px; padding: 10px; }
+            .modal { padding: 25px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🛒 متجر الاشتراكات الرقمية</h1>
+    <p>اضغط على أي خدمة لعرض الأسعار المتاحة</p>
+</header>
+
+<div class="grid-container">
+
+    <!-- 1. Adobe -->
+    <div class="card" onclick="openModal('adobe')">
+        <div class="card-icon adobe"><i class="fa-solid fa-a"></i></div>
+        <div class="card-title">Adobe</div>
+        <div class="card-subtitle">Creative Cloud</div>
+        <div class="toggle-btn">عرض الأسعار <i class="fa-solid fa-chevron-down"></i></div>
+    </div>
+
+    <!-- 2. LinkedIn -->
+    <div class="card" onclick="openModal('linkedin')">
+        <div class="card-icon linkedin"><i class="fa-brands fa-linkedin-in"></i></div>
+        <div class="card-title">LinkedIn</div>
+        <div class="card-subtitle">Premium</div>
+        <div class="toggle-btn">عرض الأسعار <i class="fa-solid fa-chevron-down"></i></div>
+    </div>
+
+    <!-- 3. CapCut -->
+    <div class="card" onclick="openModal('capcut')">
+        <div class="card-icon capcut"><i class="fa-solid fa-scissors"></i></div>
+        <div class="card-title">CapCut</div>
+        <div class="card-subtitle">Pro</div>
+        <div class="toggle-btn">عرض الأسعار <i class="fa-solid fa-chevron-down"></i></div>
+    </div>
+
+    <!-- 4. VPN -->
+    <div class="card" onclick="openModal('vpn')">
+        <div class="card-icon vpn"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="card-title">VPN</div>
+        <div class="card-subtitle">Premium</div>
+        <div class="toggle-btn">عرض الأسعار <i class="fa-solid fa-chevron-down"></i></div>
+    </div>
+
+    <!-- 5. Coursera -->
+    <div class="card" onclick="openModal('coursera')">
+        <div class="card-icon coursera"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div class="card-title">Coursera</div>
+        <div class="card-subtitle">Plus</div>
+        <div class="toggle-btn">عرض الأسعار <i class="fa-solid fa-chevron-down"></i></div>
+    </div>
+
+    <!-- 6. Gemini Pro -->
+    <div class="card" onclick="openModal('gemini')">
+        <div class="card-icon gemini"><i class="fa-solid fa-star"></i></div>
+        <div class="card-title">Gemini Pro</div>
+        <div class="card-subtitle">Google AI</div>
+        <div class="toggle-btn">عرض الأسعار <i class="fa-solid fa-chevron-down"></i></div>
+    </div>
+
+    <!-- 7. Super Grok -->
+    <div class="card" onclick="openModal('grok')">
+        <div class="card-icon grok"><i class="fa-brands fa-x-twitter"></i></div>
+        <div class="card-title">Super Grok</div>
+        <div class="card-subtitle">xAI</div>
+        <div class="toggle-btn">عرض الأسعار <i class="fa-solid fa-chevron-down"></i></div>
+    </div>
+
+    <!-- 8. Windows 10 -->
+    <div class="card" onclick="openModal('windows')">
+        <div class="card-icon windows"><i class="fa-brands fa-windows"></i></div>
+        <div class="card-title">Windows 10</div>
+        <div class="card-subtitle">License</div>
+        <div class="toggle-btn">عرض الأسعار <i class="fa-solid fa-chevron-down"></i></div>
+    </div>
+
+    <!-- 9. ChatGPT -->
+    <div class="card" onclick="openModal('chatgpt')">
+        <div class="card-icon chatgpt"><i class="fa-solid fa-robot"></i></div>
+        <div class="card-title">ChatGPT</div>
+        <div class="card-subtitle">Plus</div>
+        <div class="toggle-btn">عرض الأسعار <i class="fa-solid fa-chevron-down"></i></div>
+    </div>
+
+    <!-- 10. Grammarly -->
+    <div class="card" onclick="openModal('grammarly')">
+        <div class="card-icon grammarly"><i class="fa-solid fa-spell-check"></i></div>
+        <div class="card-title">Grammarly</div>
+        <div class="card-subtitle">Premium</div>
+        <div class="toggle-btn">عرض الأسعار <i class="fa-solid fa-chevron-down"></i></div>
+    </div>
+
+    <!-- 11. Canva -->
+    <div class="card" onclick="openModal('canva')">
+        <div class="card-icon canva"><i class="fa-solid fa-palette"></i></div>
+        <div class="card-title
